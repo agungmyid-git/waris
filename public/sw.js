@@ -1,9 +1,9 @@
 // Service worker: simpan file aplikasi agar bisa dipakai offline.
 // Naikkan VERSION tiap rilis.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = "waris-" + VERSION;
 const ASSETS = ["/", "/index.html", "/assets/style.css", "/assets/app.js", "/assets/faraid.js", "/manifest.webmanifest",
-  "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png", "/fonts/jakarta.woff2"];
+  "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png", "/icons/logo-64.png", "/icons/favicon-32.png", "/favicon.ico", "/fonts/jakarta.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
