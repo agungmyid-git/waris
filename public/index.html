@@ -8,6 +8,10 @@
 <meta name="theme-color" content="#4338ca">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235146e5'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3E%C3%B7%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Waris">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -18,6 +22,7 @@
     <div class="brand">
       <span class="logo" aria-hidden="true">÷</span>
       <span class="brand-name">Kalkulator Waris</span>
+      <button type="button" class="install" id="install" hidden>Pasang aplikasi</button>
       <button type="button" class="theme" id="theme" aria-label="Ganti tema">☾</button>
     </div>
     <h1>Hitung pembagian warisan menurut hukum Islam</h1>
@@ -154,5 +159,12 @@
 </template>
 
 <script type="module" src="assets/app.js"></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js");
+let installEvt;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; document.getElementById("install").hidden = false; });
+document.getElementById("install").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; document.getElementById("install").hidden = true; });
+window.addEventListener("appinstalled", () => { document.getElementById("install").hidden = true; });
+</script>
 </body>
 </html>
