@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/faraid.test.mjs",
-    "dev": "python -m http.server 8765"
+    "dev": "python -m http.server 8765 -d public",
+    "deploy": "npx wrangler deploy"
   }
 }

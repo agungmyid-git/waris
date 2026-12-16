@@ -32,11 +32,15 @@ npm run dev       # server lokal di http://localhost:8765
 
 Struktur:
 
-- `assets/faraid.js`: mesin hitung (ES module, bisa dipakai di browser dan Node)
-- `assets/app.js`: antarmuka
+- `public/assets/faraid.js`: mesin hitung (ES module, bisa dipakai di browser dan Node)
+- `public/assets/app.js`: antarmuka
+- `public/assets/style.css`: gaya, mengikuti desain pajak.agung.my.id (font Plus Jakarta Sans, `public/fonts/`)
 - `test/faraid.test.mjs`: tes kasus faraid
 
 ## Deploy
 
-GitHub Pages dari branch `main` (root), domain kustom lewat file `CNAME`.
-DNS: `CNAME waris -> agungmyid-git.github.io`.
+Di-deploy sebagai Cloudflare Worker (static assets) dengan custom domain `waris.agung.my.id`:
+
+```bash
+npx wrangler deploy
+```

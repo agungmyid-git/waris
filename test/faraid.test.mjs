@@ -1,7 +1,7 @@
 // Jalankan: node --test test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { hitung, hartaBersih } from '../assets/faraid.js';
+import { hitung, hartaBersih } from '../public/assets/faraid.js';
 
 // Kembalikan { key: 'n/d' } bagian akhir tiap kelompok (yang > 0)
 const shares = (input) => {

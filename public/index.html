@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator Waris Islam (Faraid)</title>
+<meta name="description" content="Hitung pembagian harta warisan menurut hukum Islam (faraid): suami, istri, anak, orang tua, saudara, dan kerabat lain, lengkap dengan 'aul, radd, dan dalilnya.">
+<meta name="theme-color" content="#4338ca">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235146e5'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3E%C3%B7%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">÷</span>
+      <span class="brand-name">Kalkulator Waris</span>
+      <button type="button" class="theme" id="theme" aria-label="Ganti tema">☾</button>
+    </div>
+    <h1>Hitung pembagian warisan menurut hukum Islam</h1>
+    <p class="lead">Masukkan harta peninggalan dan ahli waris yang masih hidup. Bagian tiap ahli waris langsung dihitung lengkap dengan dasar hukumnya.</p>
+    <ul class="chips" aria-label="Keunggulan">
+      <li>QS. An-Nisa 11, 12, 176</li>
+      <li>'Aul dan radd</li>
+      <li>Hasil langsung</li>
+      <li>Bisa dibagikan</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+    <form class="card" id="form" autocomplete="off" onsubmit="return false" novalidate>
+      <h2>Harta peninggalan</h2>
+      <p class="intro">Boleh dikosongkan bila hanya ingin melihat bagian dalam pecahan.</p>
+      <div class="field">
+        <label for="harta">Total harta peninggalan (Rp)</label>
+        <input type="text" inputmode="numeric" id="harta" placeholder="mis. 500.000.000">
+      </div>
+      <label class="check" id="gonoginiWrap">
+        <input type="checkbox" id="hartaBersama">
+        <span>Harta bersama (gono-gini) dengan pasangan yang masih hidup. Separuhnya hak pasangan, tidak diwariskan.</span>
+      </label>
+      <details class="more" id="potongan">
+        <summary>Biaya jenazah, utang, dan wasiat</summary>
+        <div class="field"><label for="biaya">Biaya pengurusan jenazah (Rp)</label><input type="text" inputmode="numeric" id="biaya" placeholder="0"></div>
+        <div class="row2">
+          <div class="field"><label for="utang">Utang pewaris (Rp)</label><input type="text" inputmode="numeric" id="utang" placeholder="0"></div>
+          <div class="field"><label for="wasiat">Wasiat (Rp, maks. 1/3)</label><input type="text" inputmode="numeric" id="wasiat" placeholder="0"></div>
+        </div>
+      </details>
+
+      <div class="group">Ahli waris yang masih hidup</div>
+      <span class="label">Pasangan</span>
+      <div class="seg" id="pasangan" role="group" aria-label="Pasangan">
+        <button type="button" data-v="" aria-pressed="true">Tidak ada</button>
+        <button type="button" data-v="suami" aria-pressed="false">Suami</button>
+        <button type="button" data-v="istri" aria-pressed="false">Istri</button>
+      </div>
+      <div id="istriSlot"></div>
+
+      <div class="sub">Anak</div>
+      <div class="list" data-heirs="anakLk anakPr"></div>
+
+      <div class="sub">Orang tua</div>
+      <div class="list" data-heirs="ayah ibu"></div>
+
+      <details class="more">
+        <summary>Cucu, kakek, dan nenek</summary>
+        <div class="list" data-heirs="cucuLk cucuPr kakek nenekAyah nenekIbu"></div>
+      </details>
+      <details class="more">
+        <summary>Saudara</summary>
+        <div class="list" data-heirs="sdrKLk sdrKPr sdrALk sdrAPr sdrILk sdrIPr"></div>
+      </details>
+      <details class="more">
+        <summary>Keponakan, paman, dan sepupu</summary>
+        <div class="list" data-heirs="kepK kepA pamanK pamanA sepupuK sepupuA"></div>
+      </details>
+    </form>
+
+    <section class="card result" id="result" aria-live="polite">
+      <div class="result-hero">
+        <span class="eyebrow" id="heroLabel">Harta warisan bersih</span>
+        <strong class="big" id="heroValue">Rp 0</strong>
+        <p class="objek" id="heroSub"></p>
+      </div>
+      <div id="out"></div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="share">Salin tautan</button>
+        <button type="button" class="btn" id="print">Cetak / PDF</button>
+        <button type="button" class="btn ghost" id="reset">Reset</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card info">
+    <h2>Panduan singkat</h2>
+    <details class="more">
+      <summary>Urutan sebelum harta dibagi</summary>
+      <ol class="rules">
+        <li><strong>Harta bersama.</strong> Bila pewaris menikah, harta bersama dibagi dua lebih dulu. Separuh milik pasangan yang masih hidup bukan harta warisan (KHI Pasal 96).</li>
+        <li><strong>Biaya pengurusan jenazah</strong>, lalu <strong>pelunasan utang</strong> pewaris.</li>
+        <li><strong>Wasiat</strong> kepada selain ahli waris, paling banyak 1/3 dari sisa harta (KHI Pasal 195).</li>
+        <li>Sisanya adalah <strong>harta warisan bersih</strong> yang dibagi kepada ahli waris.</li>
+      </ol>
+    </details>
+    <details class="more">
+      <summary>Istilah yang dipakai</summary>
+      <ul class="rules">
+        <li><strong>Ashabul furudh</strong>: ahli waris dengan bagian pasti (1/2, 1/4, 1/8, 2/3, 1/3, 1/6).</li>
+        <li><strong>'Ashabah</strong>: penerima sisa harta. <i>Bin nafsih</i> dengan sendirinya; <i>bil ghair</i> perempuan yang ditarik saudara laki-lakinya (2 : 1); <i>ma'al ghair</i> saudari bersama anak/cucu perempuan.</li>
+        <li><strong>Mahjub</strong>: terhalang mendapat warisan karena ada ahli waris yang lebih dekat.</li>
+        <li><strong>Asal masalah</strong>: penyebut bersama semua bagian pasti. <strong>Saham</strong>: bagian dalam satuan asal masalah.</li>
+        <li><strong>'Aul</strong>: jumlah bagian pasti melebihi harta, sehingga semua bagian dikurangi secara proporsional.</li>
+        <li><strong>Radd</strong>: ada sisa tanpa 'ashabah, sehingga sisa dikembalikan kepada ashabul furudh selain suami/istri.</li>
+      </ul>
+    </details>
+    <details class="more">
+      <summary>Dasar perhitungan dan batasan</summary>
+      <ul class="rules">
+        <li>Fiqh faraid jumhur ulama berdasarkan QS. An-Nisa ayat 11, 12, dan 176.</li>
+        <li>Kakek dianggap menghijab saudara (pendapat Abu Bakar ra. dan mazhab Hanafi). Mazhab lain membagi bersama (muqasamah).</li>
+        <li>Musytarakah mengikuti ijtihad Umar ra. (mazhab Syafi'i dan Maliki).</li>
+        <li>Belum mencakup ahli waris pengganti (KHI Pasal 185), dzawil arham, anak dalam kandungan, mafqud, dan khuntsa.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>
+    Hasil bersifat perkiraan. Penetapan ahli waris dan pembagian yang mengikat dikeluarkan oleh Pengadilan Agama.<br>
+    Kode sumber: <a href="https://github.com/agungmyid-git/waris" target="_blank" rel="noopener">github.com/agungmyid-git/waris</a>
+    <p class="credit">© <span id="year">2026</span> · Dikembangkan oleh <a href="https://agung.my.id" target="_blank" rel="noopener">agung.my.id</a></p>
+  </footer>
+</main>
+
+<button type="button" class="dock" id="dock" aria-label="Lihat rincian hasil">
+  <span class="dock-l"><span id="dockLabel">Hasil</span><small id="dockSub"></small></span>
+  <strong id="dockValue"></strong>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="tplHeir">
+  <div class="heir">
+    <span class="name"></span>
+    <div class="stepper">
+      <button type="button" class="dec" aria-label="Kurangi">−</button>
+      <input type="number" min="0" value="0" inputmode="numeric">
+      <button type="button" class="inc" aria-label="Tambah">+</button>
+    </div>
+  </div>
+</template>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
