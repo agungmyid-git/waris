@@ -26,8 +26,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-in">
+<div class="topbar" id="topbar">
     <div class="brand">
       <img class="logo" src="icons/logo-64.png" width="34" height="34" alt="">
       <span class="brand-name">Kalkulator Waris</span>
@@ -35,6 +34,9 @@
       <button type="button" class="install" id="install" hidden>Pasang aplikasi</button>
       <button type="button" class="theme" id="theme" aria-label="Ganti tema">☾</button>
     </div>
+</div>
+<header class="hero">
+  <div class="hero-in">
     <h1>Hitung pembagian warisan menurut hukum Islam</h1>
     <p class="lead">Masukkan harta peninggalan dan ahli waris yang masih hidup. Bagian tiap ahli waris langsung dihitung lengkap dengan dasar hukumnya.</p>
     <ul class="chips" aria-label="Keunggulan">
@@ -171,6 +173,10 @@
 <script type="module" src="assets/app.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js");
+// Bar judul menempel di atas: beri latar saat halaman sudah digulung.
+const topbar = document.getElementById("topbar");
+const onScroll = () => topbar.classList.toggle("stuck", scrollY > 4);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
 let installEvt;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; document.getElementById("install").hidden = false; });
 document.getElementById("install").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; document.getElementById("install").hidden = true; });

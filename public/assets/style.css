@@ -64,10 +64,24 @@ body {
     radial-gradient(900px 380px at 95% -10%, color-mix(in srgb, var(--hero-c) 70%, transparent), transparent 65%),
     radial-gradient(700px 300px at -10% 120%, rgba(45,212,167,.35), transparent 60%),
     linear-gradient(120deg, var(--hero-a), var(--hero-b));
-  color: #fff; padding: 18px var(--gutter) 76px;
+  color: #fff; padding: calc(var(--topbar-h) + 26px) var(--gutter) 76px;
+  margin-top: calc(-1 * var(--topbar-h));
 }
 .hero-in { max-width: var(--maxw); margin: 0 auto; }
-.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+/* Bar judul: menempel di atas saat digulung; transparan di atas hero */
+:root { --topbar-h: 66px; }
+html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
+.topbar {
+  position: sticky; top: 0; z-index: 30; height: var(--topbar-h); box-sizing: border-box;
+  padding: 14px var(--gutter); color: #fff;
+  transition: background-color .2s, box-shadow .2s, backdrop-filter .2s;
+}
+.topbar.stuck {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--hero-a) 92%, transparent), color-mix(in srgb, var(--hero-b) 92%, transparent));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(20,16,60,.22);
+}
+.brand { display: flex; align-items: center; gap: 10px; max-width: var(--maxw); margin: 0 auto; }
 .logo {
   width: 34px; height: 34px; border-radius: 10px; display: block;
   box-shadow: 0 0 0 1px rgba(255,255,255,.35); filter: drop-shadow(0 2px 6px rgba(0,0,0,.18));
@@ -117,7 +131,7 @@ main { max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: -52px auto 0; p
 h2 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.01em; }
 h3 { font-size: 15px; margin: 18px 0 8px; }
 .intro { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
-.result { position: sticky; top: 16px; }
+.result { position: sticky; top: calc(var(--topbar-h) + 14px); }
 
 /* ---------- form ---------- */
 .field { margin-bottom: 14px; }
@@ -285,7 +299,7 @@ footer .credit a:hover { opacity: .8; }
 }
 @media (max-width: 420px) {
   :root { --gutter: 14px; }
-  .hero { padding-top: 14px; padding-bottom: 70px; }
+  .hero { padding-top: calc(var(--topbar-h) + 18px); padding-bottom: 70px; }
   .card { padding: 18px 16px; border-radius: 20px; }
   .lead { font-size: 15px; }
   .row2 { grid-template-columns: 1fr; }
@@ -304,7 +318,7 @@ footer .credit a:hover { opacity: .8; }
 @media print {
   @page { size: A4; margin: 16mm; }
   body { background: #fff !important; color: #000; }
-  .hero, #form, .info, .actions, .dock, .toast, footer { display: none !important; }
+  .topbar, .hero, #form, .info, .actions, .dock, .toast, footer { display: none !important; }
   main { margin: 0; padding: 0; max-width: none; }
   .layout { display: block; }
   .card { border: 0; box-shadow: none; padding: 0; }
