@@ -36,7 +36,7 @@ Struktur:
 - `public/assets/app.js`: antarmuka
 - `public/assets/style.css`: gaya, mengikuti desain pajak.agung.my.id (font Plus Jakarta Sans, `public/fonts/`)
 - `test/faraid.test.mjs`: tes kasus faraid
-- PWA: `public/manifest.webmanifest`, `public/sw.js` (naikkan `VERSION` tiap rilis), ikon di `public/icons/`
+- PWA: `public/manifest.webmanifest`, `public/sw.js` (naikkan `VERSION` tiap rilis), ikon di `public/icons/` (dibuat oleh `python tools/icons.py`)
 
 ## Deploy
 
