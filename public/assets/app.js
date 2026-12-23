@@ -113,7 +113,7 @@ const STATUS = {
   mahjub: ['Mahjub', 'b-mahjub'],
   tidak: ['Tidak dapat', 'b-mahjub'],
 };
-const COLORS = ['#5146e5', '#19b88a', '#ff6b4a', '#7c3aed', '#ec4899', '#0ea5e9', '#f59e0b', '#14b8a6', '#8b5cf6', '#64748b'];
+const COLORS = ['#f0719a', '#19b88a', '#ffc62b', '#7c3aed', '#ff6b4a', '#0ea5e9', '#865578', '#41908d', '#a78bfa', '#64748b'];
 
 function setHero(label, value, sub) {
   $('#heroLabel').textContent = label;
@@ -250,7 +250,7 @@ function applyTheme(t) {
   const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   themeBtn.setAttribute('aria-label', dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
   themeBtn.textContent = dark ? '☀' : '☾';
-  $('meta[name="theme-color"]').content = dark ? '#0e0f1f' : '#4338ca';
+  $('meta[name="theme-color"]').content = dark ? '#5c2542' : '#ff9dbb';
 }
 applyTheme(localStorage.getItem('theme'));
 themeBtn.addEventListener('click', () => {
